@@ -13,6 +13,7 @@ class MultiScale < Formula
     system "scripts/bundle.sh"
 
     libexec.install "build/multi-scale.app"
+    libexec.install "scripts/restore-through-installed.sh"
     bin.install_symlink libexec/"multi-scale.app/Contents/MacOS/multi-scale"
   end
 
@@ -21,10 +22,7 @@ class MultiScale < Formula
     staged = target.parent/".multi-scale.app.installing"
     replaced = target.parent/".multi-scale.app.replaced"
 
-    if target.exist?
-      system libexec/"multi-scale.app/Contents/MacOS/multi-scale", "quit", out: File::NULL, err: File::NULL
-      system libexec/"multi-scale.app/Contents/MacOS/multi-scale", "restore", out: File::NULL, err: File::NULL
-    end
+    system libexec/"restore-through-installed.sh", "brew install multi-scale" if target.exist?
 
     target.parent.mkpath
     rm_rf staged
