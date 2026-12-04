@@ -1,8 +1,7 @@
 # Laststance Homebrew tap
 
 ```
-brew tap laststance/tap
-brew install multi-scale
+brew install laststance/tap/multi-scale
 ```
 
-`multi-scale` builds from source and installs `~/Applications/multi-scale.app`.
+`multi-scale` builds from source, installs `~/Applications/multi-scale.app`, and opens it.
