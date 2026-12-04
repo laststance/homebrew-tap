@@ -16,14 +16,10 @@ class MultiScale < Formula
     bin.install_symlink libexec/"multi-scale.app/Contents/MacOS/multi-scale"
   end
 
-  post_install_steps do
-    run "/usr/bin/open", args: ["{{libexec}}/multi-scale.app"], must_succeed: false
-  end
-
   def caveats
     <<~EOS
-      multi-scale was opened from Homebrew's stable opt path:
-        #{opt_prefix}/libexec/multi-scale.app
+      Open multi-scale once with:
+        open #{opt_prefix}/libexec/multi-scale.app
 
       Grant Accessibility and Screen Recording when it asks. Before later
       upgrades, quit the running agent first so its windows are restored:
