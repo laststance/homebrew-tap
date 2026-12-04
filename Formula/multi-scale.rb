@@ -17,7 +17,7 @@ class MultiScale < Formula
   end
 
   post_install_steps do
-    run "/usr/bin/open", args: ["{{opt_prefix}}/libexec/multi-scale.app"], must_succeed: false
+    run "/usr/bin/open", args: ["{{libexec}}/multi-scale.app"], must_succeed: false
   end
 
   def caveats
