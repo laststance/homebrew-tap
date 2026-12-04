@@ -14,24 +14,35 @@ class MultiScale < Formula
 
     libexec.install "build/multi-scale.app"
     libexec.install "scripts/restore-through-installed.sh"
+    (libexec/"install-user-app.sh").write <<~SH
+      #!/bin/bash
+      set -euo pipefail
+
+      source_app="$1"
+      target="$HOME/Applications/multi-scale.app"
+      staged="$HOME/Applications/.multi-scale.app.installing"
+      replaced="$HOME/Applications/.multi-scale.app.replaced"
+
+      mkdir -p "$HOME/Applications"
+      rm -rf "$staged" "$replaced"
+      /usr/bin/ditto "$source_app" "$staged"
+      if [[ -e "$target" ]]; then
+        mv "$target" "$replaced"
+      fi
+      mv "$staged" "$target"
+      rm -rf "$replaced"
+      /usr/bin/open "$target"
+    SH
+    chmod 0755, libexec/"install-user-app.sh"
+    chmod 0755, libexec/"restore-through-installed.sh"
     bin.install_symlink libexec/"multi-scale.app/Contents/MacOS/multi-scale"
   end
 
-  def post_install
-    target = Pathname.new(Dir.home)/"Applications/multi-scale.app"
-    staged = target.parent/".multi-scale.app.installing"
-    replaced = target.parent/".multi-scale.app.replaced"
-
-    system libexec/"restore-through-installed.sh", "brew install multi-scale" if target.exist?
-
-    target.parent.mkpath
-    rm_rf staged
-    rm_rf replaced
-    system "ditto", libexec/"multi-scale.app", staged
-    mv target, replaced if target.exist?
-    mv staged, target
-    rm_rf replaced
-    system "open", target
+  post_install_steps do
+    run "restore-through-installed.sh", args: ["brew install multi-scale"], base: :libexec
+    run "install-user-app.sh", args: ["{{libexec}}/multi-scale.app"], base: :libexec,
+                                 writable_paths: ["Applications"], writable_base: :home,
+                                 print_stdout: true
   end
 
   def caveats
