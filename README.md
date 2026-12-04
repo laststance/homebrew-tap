@@ -2,6 +2,7 @@
 
 ```
 brew install laststance/tap/multi-scale
+open "$(brew --prefix)/opt/multi-scale/libexec/multi-scale.app"
 ```
 
-`multi-scale` builds from source, installs `~/Applications/multi-scale.app`, and opens it.
+`multi-scale` builds from source and links the `multi-scale` command.
