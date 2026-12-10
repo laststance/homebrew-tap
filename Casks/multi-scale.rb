@@ -1,6 +1,6 @@
 cask "multi-scale" do
-  version "0.3.1"
-  sha256 "9f198e5eab3857f48ff74034109ce951828910247131177f12621916829c2e44"
+  version "0.3.2"
+  sha256 "69f6e734359d0be1fdd0ae5823c6b6fd2c221463f8075e6fcf293665e9413240"
 
   url "https://github.com/laststance/multi-scale/releases/download/v#{version}/multi-scale-#{version}.zip"
   name "multi-scale"
